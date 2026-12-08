@@ -1,0 +1,181 @@
+:root{--nav:#14263d;--nav-hover:#243b52;--primary:#087f8c;--primary-dark:#08636e;--bg:#f5f7fa;--surface:#fff;--ink:#19283a;--muted:#526479;--border:#dce4ec;--soft:#edf3f6;--success:#146c43;--danger:#a52236;--warning:#8a5900;--radius:12px;--shadow:0 2px 8px #14263d08;--sidebar:254px;--speed:160ms;--font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*,*::before,*::after{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 var(--font);overflow-wrap:break-word}a{color:var(--primary-dark);font-weight:600;text-decoration:none}a:hover{text-decoration:underline}button,input,select,textarea{font:inherit}button,a,input,select,textarea{transition:background-color var(--speed),border-color var(--speed),box-shadow var(--speed)}:focus-visible{outline:3px solid #cb8b24;outline-offset:3px} [hidden]{display:none!important}h1,h2,h3,p{margin:0 0 14px}h1{font-size:clamp(24px,3vw,32px);line-height:1.2;letter-spacing:-.035em;font-weight:720}h2{font-size:21px;line-height:1.35;letter-spacing:-.02em}h3{font-size:16px;line-height:1.4;margin-top:20px}p{color:var(--muted)}strong{color:var(--ink)}hr{border:0;border-top:1px solid var(--border);margin:24px 0}ul{padding-left:22px}small{color:var(--muted)}.skip-link{position:fixed;top:-80px;left:12px;z-index:100;background:white;padding:12px}.skip-link:focus{top:12px}
+.clinic-sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);display:flex;flex-direction:column;background:var(--nav);color:#e7eef5;padding:26px 16px 16px;overflow-y:auto;z-index:20}.clinic-brand{display:flex;align-items:center;gap:12px;color:white;font-size:15px;line-height:1.3;padding:0 4px 32px}.clinic-brand:hover{text-decoration:none}.brand-mark{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:10px;background:#a0e3da;color:#103d43;font-size:31px;font-weight:600;line-height:1}.clinic-brand small{display:block;color:#b5c7d9;font-size:9px;letter-spacing:1.1px;margin-top:5px}.nav-caption{padding:0 12px 9px;color:#a8bdd1;font-size:10px;font-weight:700;letter-spacing:1.5px}.clinic-nav{display:grid;gap:4px}.clinic-nav a{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:8px;color:#d8e4ef;font-weight:500;line-height:1.4}.clinic-nav a:hover{background:var(--nav-hover);text-decoration:none}.clinic-nav a.is-current{background:#275164;color:#fff;box-shadow:inset 3px 0 #8bd5ca}.clinic-nav svg{flex:none}.clinic-account{margin-top:auto;padding:20px 6px 12px;display:flex;align-items:center;gap:10px;min-width:0}.clinic-account div{min-width:0}.clinic-account strong,.clinic-account small{display:block;color:white;overflow-wrap:anywhere}.clinic-account small{color:#b5c7d9;font-size:12px}.account-avatar{background:#34536c;color:#fff;width:35px;height:35px;border-radius:50%;display:grid;place-items:center;flex:none}.clinic-signout{border-top:1px solid #405269;padding-top:12px}.clinic-signout button{width:100%;display:flex;justify-content:space-between;background:transparent;border:1px solid #52677d;color:#e7eef5}.clinic-signout button:hover{background:var(--nav-hover)}.clinic-workspace{margin-left:var(--sidebar);min-height:100vh;display:flex;flex-direction:column;min-width:0}.clinic-topbar{min-height:68px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:16px;padding:14px clamp(16px,3vw,36px)}.clinic-crumb{display:flex;align-items:center;gap:10px;flex:1;flex-wrap:wrap;min-width:0;color:var(--muted);font-size:13px}.clinic-crumb a{color:var(--muted)}.clinic-crumb span:last-child{color:var(--ink);font-weight:600}.role-chip{white-space:nowrap;background:#e7f4f3;color:#12606a;font-size:12px;font-weight:650;padding:5px 11px;border-radius:20px}.clinic-menu{background:var(--surface);color:var(--ink);border:1px solid var(--border)}.clinic-content{flex:1;min-width:0;outline:none}.clinic-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:20px clamp(16px,3vw,36px);color:var(--muted);font-size:12px}.container{max-width:1500px;margin:0 auto;padding:clamp(16px,3vw,36px);min-width:0}.welcome{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:clamp(18px,3vw,32px);box-shadow:var(--shadow);min-width:0;text-align:left}.welcome>h1:first-child{margin-bottom:8px}.welcome>h1+p{font-size:14px;max-width:75ch}.welcome>h2{color:var(--primary-dark)}.welcome>p:has(>strong:first-child){color:var(--ink)}.status{color:var(--success);font-weight:600}.footer{display:none}
+button,.ui-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:9px 15px;border:1px solid transparent;border-radius:7px;background:var(--primary-dark);color:#fff;font-weight:650;line-height:1.35;cursor:pointer;text-decoration:none}button:hover,.ui-button:hover{background:#074f58;text-decoration:none}button:disabled{opacity:.55;cursor:not-allowed}.ui-secondary{background:white;border-color:#b8c8d5;color:var(--ink)}.ui-secondary:hover{background:var(--soft)}label{display:inline-block;color:var(--ink);font-weight:600;font-size:13px;margin-bottom:6px}input:not([type=hidden]):not([type=checkbox]):not([type=radio]),select,textarea{width:min(100%,560px);max-width:100%;min-width:0;min-height:42px;padding:9px 12px;border:1px solid #b9c8d5;background:#fff;color:var(--ink);border-radius:7px}textarea{min-height:105px;resize:vertical}input::placeholder{color:#687b8d}input[type=checkbox],input[type=radio]{accent-color:var(--primary-dark);width:17px;height:17px;vertical-align:middle;margin:0 6px 0 0}input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px #087f8c19}form:not(.clinic-signout) button+a{margin-left:10px}form[method=GET],form[method=get]{padding:18px;background:#f6f9fb;border:1px solid var(--border);border-radius:9px;margin:12px 0 18px}form[method=GET] input,form[method=GET] select{margin-bottom:6px}form[method=GET] button{margin:4px 0}.ui-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;max-width:1000px}.ui-field{min-width:0}.ui-field label{display:block}.ui-field input:not([type=checkbox]):not([type=radio]),.ui-field select,.ui-field textarea{width:100%}.ui-form-actions{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding-top:12px}.ui-form-actions button+a{margin-left:0}.ui-break-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}.ui-break-row input[type=time]{width:145px!important}.ui-alert{padding:12px 15px;border:1px solid #efc8ce;border-left:4px solid var(--danger);background:#fff3f4;border-radius:8px;color:var(--danger);margin:12px 0}.ui-alert ul{margin:0}.ui-alert.success{background:#eef9f3;border-color:#b6dfc8;border-left-color:var(--success);color:var(--success)}
+.ui-table-scroll,.table-container{width:100%;overflow-x:auto;border:1px solid var(--border);border-radius:9px;margin:16px 0;padding:0;background:white;box-shadow:none}table{border-collapse:collapse;border:0;width:100%;min-width:620px;text-align:left;font-size:13px;font-variant-numeric:tabular-nums}th,td{border:0;border-bottom:1px solid var(--border);padding:13px 14px;text-align:left;vertical-align:middle}th{background:#edf3f6;color:#35495e;font-weight:650;white-space:nowrap;font-size:12px}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#f7fafb}td form{display:inline-block!important;padding:0!important;margin:0!important;background:none!important;border:0!important}td button{min-height:32px;padding:5px 9px;font-size:12px;background:white;color:var(--primary-dark);border-color:#b8ccd2}td button:hover{background:#e7f4f3}td a{font-size:12px;white-space:nowrap}.ui-badge{display:inline-block;padding:3px 9px;border-radius:20px;background:#e7eef5;color:#35495e;font-weight:650;font-size:12px;white-space:nowrap}.ui-badge.active{background:#e3f4ea;color:#146c43}.ui-badge.inactive{background:#fce9eb;color:#9d2538}.ui-badge.leave{background:#fff0d6;color:#805400}.pagination{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:24px 0 8px}.pagination a,.pagination span{border:1px solid var(--border);border-radius:7px;padding:7px 12px;background:white;color:var(--ink)}.pagination .active{background:var(--primary-dark);color:white;border-color:var(--primary-dark)}.pagination .disabled{color:var(--muted);background:var(--soft)}.page-info,.count,.subtitle{color:var(--muted);font-size:13px}.empty{text-align:center;padding:30px;color:var(--muted)}.header{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:20px}.back-link,.reset-link{display:inline-block}.filter-container{margin-bottom:20px}.filter-form{display:flex;align-items:end;gap:14px;flex-wrap:wrap}.form-group{flex:1 1 180px;min-width:0}.form-group label{display:block}.form-group input,.form-group select{width:100%!important}.action{font-weight:600;color:var(--primary-dark)}.date-error{color:var(--danger);padding:12px;background:#fff3f4;border-radius:8px}.page-info{text-align:center}.ui-dashboard .welcome{background:white}.ui-dashboard .dashboard-intro{padding:25px 0 12px}.ui-dashboard .dashboard-kicker,.auth-kicker{font-size:11px;letter-spacing:1.5px;font-weight:700;color:var(--primary-dark);text-transform:uppercase}.ui-dashboard .welcome>ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}.ui-dashboard .welcome>ul li{padding:15px;border:1px solid var(--border);border-radius:9px;color:var(--muted);background:#f9fbfc}.ui-dashboard .welcome>ul li:has(a){padding:0}.ui-dashboard .welcome>ul li a{display:block;padding:18px;min-height:70px}.ui-dashboard .welcome>ul li a:hover{background:#eaf5f5;text-decoration:none}.ui-dashboard .welcome>ul li a::after{content:' →';float:right;color:var(--primary)}.ui-details .welcome>p:has(>strong:first-child){padding:12px 0;border-bottom:1px solid var(--border);margin:0;display:grid;grid-template-columns:minmax(150px,30%) minmax(0,1fr);gap:8px}.ui-details .welcome>p>strong{font-size:13px;color:var(--muted)}.ui-details .welcome>h3{margin-top:22px}.ui-auth{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.auth-brand-panel{background:var(--nav);color:white;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(30px,6vw,90px);min-height:100vh}.auth-brand-panel .brand-mark{width:48px;height:48px;font-size:40px}.auth-brand-panel h2{font-size:clamp(32px,5vw,58px);line-height:1.1;letter-spacing:-.05em;max-width:12ch}.auth-brand-panel p{color:#c1d4e3;max-width:39ch;font-size:16px}.auth-brand-panel small{color:#c1d4e3}.ui-auth .container{align-self:center;width:100%;max-width:540px;padding:32px}.ui-auth .welcome{padding:clamp(22px,4vw,42px)}.ui-auth .welcome h1{font-size:30px}.ui-auth .welcome form input:not([type=hidden]){width:100%}.ui-auth .welcome button{width:100%;margin-top:4px}.auth-kicker{margin-bottom:14px}.ui-auth .auth-note{font-size:12px;margin-top:22px;margin-bottom:0}.ui-danger .welcome h1{color:var(--danger)}.ui-danger .welcome button[type=submit]{background:var(--danger)}
+@media(max-width:1000px){:root{--sidebar:222px}.clinic-sidebar{padding-inline:12px}.clinic-brand{font-size:13px}.clinic-crumb{font-size:12px}.ui-form-grid{gap:14px}}@media(max-width:760px){.clinic-sidebar{position:static;width:100%;max-height:none;padding:16px}.clinic-sidebar.has-menu:not(.is-open) .clinic-nav,.clinic-sidebar.has-menu:not(.is-open) .nav-caption,.clinic-sidebar.has-menu:not(.is-open) .clinic-account,.clinic-sidebar.has-menu:not(.is-open) .clinic-signout{display:none}.clinic-sidebar .clinic-brand{padding-bottom:0}.clinic-sidebar.is-open .clinic-brand{padding-bottom:20px}.clinic-workspace{margin-left:0;min-height:calc(100vh - 68px)}.clinic-menu:not([hidden]){display:inline-flex}.clinic-topbar{min-height:58px;padding:10px 16px;gap:10px}.role-chip{font-size:11px}.clinic-crumb>a,.clinic-crumb>span:first-of-type{display:none}.container{padding:16px}.welcome{padding:18px}.ui-form-grid{grid-template-columns:1fr}.ui-auth{grid-template-columns:1fr}.auth-brand-panel{min-height:0;padding:24px;gap:20px}.auth-brand-panel h2{font-size:29px;max-width:none;margin-bottom:6px}.auth-brand-panel p{font-size:13px;margin-bottom:0}.auth-brand-panel>small{display:none}.ui-auth .container{padding:20px}.ui-details .welcome>p:has(>strong:first-child){grid-template-columns:1fr;gap:3px}.clinic-footer{padding:16px}.clinic-footer span{display:none}}@media(min-width:761px){.clinic-menu{display:none!important}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+.ui-form-grid>h3,.ui-form-grid>hr,.ui-form-grid>p,.ui-form-grid>br{grid-column:1/-1}.ui-form-grid>h3{margin:5px 0 0;padding-bottom:8px;border-bottom:1px solid var(--border)}.ui-form-grid>hr{width:100%;margin:4px 0}.ui-form-grid>br{display:none}.ui-form-grid>.ui-field:has(textarea){grid-column:1/-1}.ui-page .welcome>form[method=POST]:not(.ui-form-grid){max-width:850px}.ui-form-grid>input[type=hidden]{display:none}.ui-page .welcome>p:has(>a:first-child){line-height:2}.ui-dashboard .welcome>p{margin-bottom:8px}
+
+.weekly-heading{margin-top:24px}.weekly-heading h3{margin-bottom:4px}.weekly-heading p{font-size:13px}.weekly-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:16px 0 24px}.weekly-day{border:1px solid var(--border);background:#f7fafb;border-radius:9px;padding:12px;min-width:0}.weekly-day h4{margin:0 0 10px;font-size:13px;color:var(--ink)}.weekly-session{padding:9px;margin:7px 0;border:1px solid #b6dcd9;border-left:3px solid var(--primary);border-radius:6px;background:#eaf7f5}.weekly-session strong,.weekly-session small,.weekly-break{display:block;font-size:12px}.weekly-inactive{background:#f2f3f5;border-color:#c8d1da;border-left-color:#8794a1}.weekly-break{background:#fff0d6;color:#805400;margin-top:6px;padding:3px 5px;border-radius:4px}.weekly-day>small{font-size:12px}.ui-dashboard .dashboard-kicker{margin-bottom:8px}
+/* V3 — shared public/private visual identity. */
+:root{--nav:#203b35;--nav-hover:#315448;--primary:#285b4c;--primary-dark:#214c40;--bg:#f4f5f0;--ink:#203b35;--muted:#53665e;--border:#d7dfd6;--soft:#eaf0e8;--radius:6px;--shadow:none}.clinic-brand .brand-mark,.auth-brand-panel .brand-mark{background:#dce8d8;color:#285b4c;border-radius:3px}.clinic-nav a{border-radius:4px}.clinic-nav a.is-current{background:#3b6154;box-shadow:inset 3px 0 #c8dcc1}.clinic-sidebar .nav-caption,.clinic-sidebar small{color:#c0d4c7}.clinic-account{margin-top:12px}.public-return{margin-top:auto;padding:20px 12px 0}.public-return a{color:#e6efe7;font-size:13px}.clinic-topbar{background:#fafbf7}.welcome{border-radius:6px}.ui-auth .auth-brand-panel{background:#203b35}.ui-auth .auth-brand-panel h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em}.password-toggle{display:inline-block!important;width:auto!important;min-height:36px!important;margin:5px 0 0 6px!important;padding:5px 12px!important;background:#eaf0e8!important;color:#285b4c!important;border:1px solid #b6c7b9!important;font-size:12px}.dash-intro{display:flex;align-items:start;justify-content:space-between;gap:20px;padding:24px 0;border-bottom:1px solid var(--border)}.dash-date{font-size:13px;text-align:right;white-space:nowrap}.dash-date small{display:block}.dash-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin:24px 0;background:white;border:1px solid var(--border)}.dash-metrics>div{padding:22px;border-right:1px solid var(--border)}.dash-metrics span{display:block;color:var(--muted);font-size:13px}.dash-metrics strong{display:block;font-size:30px;font-weight:500;font-variant-numeric:tabular-nums;margin-top:5px}.dash-actions{background:white;border:1px solid var(--border);padding:22px;margin-top:24px}.dash-actions>a{display:flex;align-items:center;justify-content:space-between;padding:15px 0;border-top:1px solid var(--border);gap:15px}.dash-actions small{display:block;font-weight:400}.dash-notice{background:#eaf0e8;padding:18px;border-left:3px solid #285b4c}.weekly-day{border-radius:3px;background:#f2f5ef}.weekly-session{border-radius:3px}.weekly-heading{border-top:1px solid var(--border);padding-top:16px}.weekly-grid{gap:8px}.ui-table-scroll,.table-container{border-radius:4px}@media(max-width:760px){.dash-intro{display:block}.dash-date{text-align:left;margin-top:15px}.dash-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-metrics>div{padding:15px}.dash-metrics strong{font-size:23px}.public-return{padding-top:15px}}@media(max-width:360px){.dash-metrics{grid-template-columns:1fr}}
+/* V5 — blue enterprise workspace. Existing functional markup is retained. */
+:root{--nav:#0b1b35;--nav-hover:#1d3558;--primary:#1757d0;--primary-dark:#1648a4;--bg:#f4f7fb;--surface:#fff;--ink:#15233b;--muted:#52627a;--border:#dce4ef;--soft:#edf3fd;--radius:8px;--shadow:0 2px 10px #0b1b3508;--sidebar:252px}.clinic-sidebar{background:var(--nav)}.clinic-brand .brand-mark,.auth-brand-panel .brand-mark{background:#2563eb;color:white;border-radius:8px}.clinic-nav a{border-radius:6px;color:#dce6f7}.clinic-nav a.is-current{background:#214c94;box-shadow:inset 3px 0 #8eb5ff}.clinic-sidebar .nav-caption,.clinic-sidebar small{color:#aabddd}.public-return a{color:#dce6f7}.clinic-topbar{background:white;border-bottom:1px solid var(--border)}.clinic-content .welcome{border-radius:10px;box-shadow:var(--shadow)}.clinic-content h1{letter-spacing:-.045em;font-weight:720}.clinic-content h2{letter-spacing:-.025em}.dash-intro{background:#0b1b35;padding:24px 28px;border-radius:10px;color:white;border:0}.dash-intro h1,.dash-intro h2,.dash-intro strong{color:white}.dash-intro p,.dash-intro small,.dash-intro .dashboard-kicker{color:#c4d6f4}.dash-metrics{border-radius:9px;overflow:hidden;box-shadow:var(--shadow)}.dash-metrics strong{font-weight:700;color:#1757d0}.dash-actions{border-radius:9px}.dash-notice{background:#edf3fd;border-color:#1757d0}.weekly-day{border-radius:7px;background:#f4f7fc}.weekly-session{background:#eaf1ff;border-color:#b9cdf4;border-left-color:#1757d0;border-radius:5px}.weekly-inactive{background:#f0f2f5;border-color:#cbd5e1;border-left-color:#8492a6}.weekly-break{background:#fff0d6}.weekly-grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}.ui-table-scroll,.table-container{border-radius:8px}table thead th{background:#edf3fd;color:#263b5c}table tbody tr:hover{background:#f6f9fe}.ui-form-grid{column-gap:24px;row-gap:18px}.ui-form-grid>h3{color:#1757d0}.ui-auth .auth-brand-panel{background:#0b1b35;position:relative;isolation:isolate;overflow:hidden}.ui-auth .auth-brand-panel::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0b1b35a6,#0b1b35f2),url('../images/v5/consultation.webp') center 35%/cover}.ui-auth .auth-brand-panel h2{font-family:var(--font);font-weight:700;letter-spacing:-.055em}.ui-auth .welcome{box-shadow:none;border:0;background:transparent}.ui-auth .container{max-width:550px}.password-toggle{background:#edf3fd!important;color:#1648a4!important;border-color:#c3d3ee!important}.ui-auth .welcome h1{font-size:36px}.ui-auth .auth-note{color:#52627a}@media(max-width:760px){.dash-intro{padding:20px}.ui-auth .auth-brand-panel::before{background:#0b1b35}.ui-auth .auth-brand-panel h2{font-size:29px}.ui-auth .welcome h1{font-size:30px}.clinic-sidebar.has-menu:not(.is-open) .public-return{display:none}}
+
+/* ========================================
+   DOCTOR SCHEDULE - FILTER PANEL
+   ======================================== */
+
+form.schedule-filter {
+    display: block;
+    width: 100%;
+    padding: 24px;
+    margin: 24px 0;
+    background: #ffffff;
+    border: 1px solid #dce4ef;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+/* Filter heading */
+
+.schedule-filter-header {
+    margin-bottom: 22px;
+}
+
+.schedule-filter-header h3 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #15233b;
+}
+
+.schedule-filter-header p {
+    margin: 0;
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* Field layout */
+
+.schedule-filter .schedule-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.schedule-filter .schedule-doctor-field {
+    margin-bottom: 20px;
+}
+
+.schedule-filter .schedule-field label {
+    display: block;
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+}
+
+/* Dropdown styling */
+
+.schedule-filter .schedule-field select {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: 46px;
+    min-height: 46px;
+    margin: 0;
+    padding: 10px 14px;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    color: #15233b;
+    font-size: 14px;
+    cursor: pointer;
+    transition: border-color 180ms ease,
+                box-shadow 180ms ease;
+}
+
+.schedule-filter .schedule-field select:hover {
+    border-color: #94a3b8;
+}
+
+.schedule-filter .schedule-field select:focus {
+    border-color: #2563eb;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Day, status and button alignment */
+
+.schedule-filter-grid {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr)
+        auto;
+    align-items: end;
+    gap: 16px;
+}
+
+/* Submit button */
+
+.schedule-filter .schedule-filter-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    height: 46px;
+    min-height: 46px;
+    margin: 0;
+    padding: 0 22px;
+    background: #1757d0;
+    color: #ffffff;
+    border: 1px solid #1757d0;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 180ms ease,
+                box-shadow 180ms ease;
+}
+
+.schedule-filter .schedule-filter-button:hover {
+    background: #1648a4;
+    border-color: #1648a4;
+    box-shadow: 0 3px 10px rgba(23, 87, 208, 0.16);
+}
+
+.schedule-filter .schedule-filter-button:active {
+    background: #123e91;
+}
+
+/* Tablet layout */
+
+@media (max-width: 1100px) {
+
+    .schedule-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .schedule-filter .schedule-filter-button {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+
+    form.schedule-filter {
+        padding: 18px;
+    }
+
+    .schedule-filter-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .schedule-filter .schedule-filter-button {
+        grid-column: auto;
+        width: 100%;
+    }
+
+    .schedule-filter .schedule-doctor-field {
+        margin-bottom: 15px;
+    }
+}
