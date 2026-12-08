@@ -1,0 +1,9 @@
+index.php: HTTP 200 (6719 chars)
+public/about.php: HTTP 200 (4248 chars)
+public/services.php: HTTP 200 (4530 chars)
+public/doctors.php: HTTP 200 (4004 chars)
+public/pharmacy.php: HTTP 200 (4500 chars)
+public/contact.php: HTTP 200 (3991 chars)
+modules/auth/login.php: HTTP 200 (2300 chars)
+modules/v6/index.php?page=login: HTTP 503 (98 chars)
+Database-backed V6 correctly returns unavailable without MySQLi; not a live database test.

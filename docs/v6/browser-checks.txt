@@ -1,0 +1,28 @@
+Browser execution blocker: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:8796/Clinic_Pharmacy_Management_System/
+Call log:
+  - navigating to "http://127.0.0.1:8796/Clinic_Pharmacy_Management_System/", waiting until "domcontentloaded"
+
+
+Fallback: browser rendered HTTP-fetched HTML with local CSS/JS/images inlined; not a live browser navigation or video playback test.
+index.php | 390px | source HTTP 200 | overflow=False
+index.php | 1024px | source HTTP 200 | overflow=False
+index.php | 1440px | source HTTP 200 | overflow=False
+public/about.php | 390px | source HTTP 200 | overflow=False
+public/about.php | 1024px | source HTTP 200 | overflow=False
+public/about.php | 1440px | source HTTP 200 | overflow=False
+public/services.php | 390px | source HTTP 200 | overflow=False
+public/services.php | 1024px | source HTTP 200 | overflow=False
+public/services.php | 1440px | source HTTP 200 | overflow=False
+public/doctors.php | 390px | source HTTP 200 | overflow=False
+public/doctors.php | 1024px | source HTTP 200 | overflow=False
+public/doctors.php | 1440px | source HTTP 200 | overflow=False
+public/pharmacy.php | 390px | source HTTP 200 | overflow=False
+public/pharmacy.php | 1024px | source HTTP 200 | overflow=False
+public/pharmacy.php | 1440px | source HTTP 200 | overflow=False
+public/contact.php | 390px | source HTTP 200 | overflow=False
+public/contact.php | 1024px | source HTTP 200 | overflow=False
+public/contact.php | 1440px | source HTTP 200 | overflow=False
+modules/auth/login.php | 390px | source HTTP 200 | overflow=False
+modules/auth/login.php | 1024px | source HTTP 200 | overflow=False
+modules/auth/login.php | 1440px | source HTTP 200 | overflow=False
+JavaScript errors: []

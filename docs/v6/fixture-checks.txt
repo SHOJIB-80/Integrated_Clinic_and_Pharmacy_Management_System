@@ -1,0 +1,17 @@
+
+
+PASS existing appointment excluded, adjacent slot remains
+PASS break window respected
+PASS duration grid generated
+PASS leave excludes all slots
+PASS special hours replace weekly session
+PASS date-specific daily limit enforced
+PASS session limit enforced
+PASS invalid/past dates rejected
+PASS integer money arithmetic
+PASS negative amount rejected
+PASS guest booking action denied
+PASS patient inventory action denied
+PASS one-time form token cannot be reused
+PASS transaction wrapper rolls back on failure
+14 fixture assertions passed (no SQL server).

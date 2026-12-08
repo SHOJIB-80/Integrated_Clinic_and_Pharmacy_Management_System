@@ -1,0 +1,1 @@
+Static checks: 10 original tables; 22 new tables; foreign-key target table names exist in dependency order; no DROP, ALTER, DELETE or TRUNCATE commands in upgrade file. SQL execution not verified.
