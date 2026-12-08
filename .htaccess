@@ -1,0 +1,7 @@
+# Apache 2.4 (XAMPP). Protect source exports and documentation from public HTTP access.
+<FilesMatch "\.(sql|md|log|bak)$">
+    Require all denied
+</FilesMatch>
+
+Options -Indexes
+DirectoryIndex index.php
