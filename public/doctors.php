@@ -1,0 +1,11 @@
+<?php
+require_once __DIR__.'/../includes/public_layout.php'; require_once __DIR__.'/../includes/public_data.php';
+$search=is_string($_GET['search']??null)?substr(trim($_GET['search']),0,120):'';
+$page=filter_var($_GET['page']??1,FILTER_VALIDATE_INT,['options'=>['min_range'=>1,'max_range'=>100000]])?:1;
+$data=['rows'=>[],'total'=>0,'page'=>1,'pages'=>1]; $unavailable=false;
+if($clinic['publish_doctors']) { try { $db=public_connection(); if($db) $data=public_doctors($db,$search,$page); else $unavailable=true; } catch(Throwable $e){$unavailable=true;} }
+public_header('Our doctors','Search the public doctor directory by name, specialty or qualification.','doctors');
+public_intro('Directory','Find a doctor.','Explore professional profiles, consultation fees and scheduled visiting hours.');
+?>
+<section class="site-wrap content-section"><form class="search-form" method="get" action="<?=pe(pu('doctors'))?>"><label for="doctor-search">Search by name, specialty or qualification</label><div><input id="doctor-search" name="search" value="<?=pe($search)?>" maxlength="120" type="search" placeholder="e.g. Medicine"><button class="public-button" type="submit">Search</button><?php if($search!==''): ?><a href="<?=pe(pu('doctors'))?>">Clear</a><?php endif; ?></div></form><?php if($unavailable): ?><div class="notice" role="status">Doctor information is temporarily unavailable. Please try again later.</div><?php else: ?><p class="results-count"><?=pe($data['total'])?> matching profiles</p><?php if(!$data['rows']): ?><div class="notice">No matching public doctor profiles.</div><?php else: ?><div class="doctor-grid"><?php foreach($data['rows'] as $d) public_doctor_card($d); ?></div><?php endif; ?><?php if($data['pages']>1): ?><nav class="public-pagination" aria-label="Doctor directory pages"><?php if($data['page']>1): ?><a href="?<?=pe(http_build_query(['search'=>$search,'page'=>$data['page']-1]))?>">← Previous</a><?php endif; ?><span>Page <?=pe($data['page'])?> of <?=pe($data['pages'])?></span><?php if($data['page']<$data['pages']): ?><a href="?<?=pe(http_build_query(['search'=>$search,'page'=>$data['page']+1]))?>">Next →</a><?php endif; ?></nav><?php endif; ?><?php endif; ?></section>
+<?php public_footer(); ?>

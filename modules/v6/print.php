@@ -1,0 +1,20 @@
+<?php
+ob_start();
+ini_set('display_errors','0');
+try{require_once __DIR__.'/core.php';$type=$_GET['type']??'';$id=filter_var($_GET['id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);if(!$id||$role==='guest'){http_response_code(403);exit('Access denied.');}$rows=[];$heading='';$details=[];
+switch($type){
+case 'invoice':
+ $a=vo('SELECT i.id,i.patient_id,i.kind,i.total,i.created_at,p.full_name FROM invoices i LEFT JOIN patients p ON p.patient_id=i.patient_id WHERE i.id=?',$id);
+ need($a&&($role==='admin'||($role==='receptionist'&&$a['kind']==='consultation')||($role==='pharmacist'&&$a['kind']==='pharmacy')||($patient&&(int)$a['patient_id']===(int)$patient['patient_id'])));
+ $heading='Invoice #'.$id;$details=['Type'=>$a['kind'],'Customer'=>$a['full_name']??'Walk-in','Created'=>$a['created_at'],'Total (BDT)'=>$a['total']];$rows=vr('SELECT description,quantity,price unit_price,quantity*price line_total FROM invoice_items WHERE invoice_id=?',$id);$payments=vr('SELECT id,method,amount,created_at FROM payments WHERE invoice_id=?',$id);$paid=0;foreach($payments as $p)$paid+=cents($p['amount']);$details['Paid including demo payments (BDT)']=money($paid);$details['Balance (BDT)']=money(cents($a['total'])-$paid);break;
+case 'appointment':
+ $a=vo('SELECT a.id,a.patient_id,a.doctor_id,a.visit_date,a.start_time,a.end_time,a.status,a.fee,d.full_name doctor,p.full_name patient,q.token FROM appointments a JOIN doctors d ON d.doctor_id=a.doctor_id JOIN patients p ON p.patient_id=a.patient_id LEFT JOIN queue_tokens q ON q.appointment_id=a.id WHERE a.id=?',$id);
+ need($a&&(in_array($role,['admin','receptionist'])||($role==='doctor'&&(int)$a['doctor_id']===(int)($doctor['doctor_id']??0))||($patient&&(int)$a['patient_id']===(int)$patient['patient_id'])));
+ $heading='Appointment #'.$id;$details=['Patient'=>$a['patient'],'Doctor'=>$a['doctor'],'Date'=>$a['visit_date'],'Time'=>$a['start_time'].' – '.$a['end_time'],'Status'=>$a['status'],'Consultation fee (BDT)'=>$a['fee'],'Queue token'=>$a['token']??'Not checked in'];break;
+case 'prescription':
+ $a=vo('SELECT r.id,r.created_at,a.patient_id,a.doctor_id,p.full_name patient,d.full_name doctor,d.qualification FROM prescriptions r JOIN consultations c ON c.id=r.consultation_id JOIN appointments a ON a.id=c.appointment_id JOIN patients p ON p.patient_id=a.patient_id JOIN doctors d ON d.doctor_id=a.doctor_id WHERE r.id=? AND a.status=\'completed\'',$id);
+ need($a&&(($role==='doctor'&&(int)$a['doctor_id']===(int)($doctor['doctor_id']??0))||($patient&&(int)$a['patient_id']===(int)$patient['patient_id'])));
+ $heading='Prescription #'.$id;$details=['Patient'=>$a['patient'],'Doctor'=>$a['doctor'],'Qualification'=>$a['qualification'],'Created'=>$a['created_at']];$rows=vr('SELECT m.name,m.strength,i.instructions,i.quantity,i.dispensed FROM prescription_items i JOIN medicines m ON m.id=i.medicine_id WHERE i.prescription_id=?',$id);break;
+default:fail('Unknown document.');}
+}catch(DomainException $e){http_response_code(403);exit('Document not available.');}catch(Throwable $e){error_log($e->getMessage());http_response_code(503);exit('Document unavailable.');}
+?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title><?=ve($heading)?></title><link rel="stylesheet" href="<?=ve(BASE_URL)?>/assets/css/v6.css"></head><body><main class="v6-print"><section class="v6-card"><div class="v6-brand"><span>+</span> Clinic &amp; Pharmacy</div><p>Academic demonstration — not a certified clinical or payment document</p><h1><?=ve($heading)?></h1><dl><?php foreach($details as $k=>$v):?><dt><strong><?=ve($k)?></strong></dt><dd><?=ve($v)?></dd><?php endforeach;?></dl><?php if($rows)table6($rows);if(isset($payments)){echo '<h2>Payment history</h2>';table6($payments);}?></section><button class="v6-btn" onclick="window.print()">Print / Save PDF</button><a href="<?=ve(vu($type==='invoice'?'billing':($type==='appointment'?'appointments':'history')))?>">Back to records</a></main></body></html>
